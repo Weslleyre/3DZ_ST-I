@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Weslley 3Dezão | Design Gráfico • Render 3D • Motion Graphics</title>
+<style>
+:root{--line:rgba(255,255,255,.12);--text:#f2f2f2;--muted:rgba(255,255,255,.65);--silver:#bdbdbd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(135deg,#000 0%,#050505 35%,#171717 70%,#020202 100%);color:var(--text);font-family:Bahnschrift,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20%;z-index:-3;pointer-events:none;background:radial-gradient(ellipse at 20% 35%,rgba(255,255,255,.12),transparent 36%),radial-gradient(ellipse at 80% 65%,rgba(255,255,255,.08),transparent 40%);filter:blur(44px);animation:smokeMove 18s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.16;background-image:radial-gradient(circle,rgba(255,255,255,.45) 1px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.23) 1px,transparent 1.4px);background-size:160px 160px,240px 240px;animation:particlesDrift 28s linear infinite}
+.noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:linear-gradient(45deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:7px 7px}
+.container{width:min(1240px,calc(100% - 48px));margin:auto}
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(3,3,3,.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.brand{display:flex;align-items:center;gap:14px;text-transform:uppercase;letter-spacing:.18em;font-weight:700}
+.mark{width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.02));font-weight:900;letter-spacing:-.08em}
+nav a{color:rgba(255,255,255,.72);text-decoration:none;text-transform:uppercase;letter-spacing:.22em;font-size:12px;margin-left:24px}
+nav a:hover{color:#fff}
+.hero{min-height:100vh;padding:150px 0 90px;display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
+.kicker{color:var(--silver);letter-spacing:.42em;text-transform:uppercase;font-size:12px;margin-bottom:28px}
+h1{margin:0;font-size:clamp(72px,10vw,148px);line-height:.82;text-transform:uppercase;letter-spacing:-.055em;text-shadow:0 26px 80px rgba(0,0,0,.8)}
+.script-like{display:block;margin-top:12px;color:var(--silver);font-size:clamp(42px,6vw,90px);font-style:italic;transform:skew(-8deg);letter-spacing:-.02em}
+.headline-line{width:180px;height:1px;background:linear-gradient(90deg,#fff,transparent);margin:34px 0}
+.lead{color:var(--muted);font-size:18px;line-height:1.85;max-width:640px;margin-bottom:36px}
+.actions{display:flex;flex-wrap:wrap;gap:14px}.button{color:#050505;background:#fff;text-decoration:none;padding:16px 24px;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:800}.ghost{background:transparent;color:#fff;border:1px solid var(--line)}
+.hero-visual{min-height:560px;display:grid;place-items:center;position:relative;isolation:isolate}
+.hero-visual:before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,.04) 38%,transparent 70%);filter:blur(14px);z-index:-2;animation:pulse 5s ease-in-out infinite}
+.hero-visual:after{content:"";position:absolute;inset:7% 0;border:1px solid rgba(255,255,255,.08);background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:42px 42px;opacity:.32;z-index:-1}
+.showcase-slider{position:relative;width:min(760px,100%);height:560px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);box-shadow:0 40px 120px rgba(0,0,0,.72)}
+.slide-card{position:absolute;inset:0;opacity:0;animation:heroSlides 20s infinite}
+.slide-card img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05) brightness(.92);transform:scale(1.04)}
+.slide-card:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.38),transparent 35%),linear-gradient(to right,rgba(0,0,0,.2),transparent 45%)}
+.card-01{animation-delay:0s}.card-02{animation-delay:5s}.card-03{animation-delay:10s}.card-04{animation-delay:15s}
+.floating-tags{position:absolute;bottom:3%;left:0;right:0;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;z-index:3}
+.tag{border:1px solid var(--line);padding:10px 13px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;background:rgba(0,0,0,.42);color:rgba(255,255,255,.78);backdrop-filter:blur(10px)}
+.section{padding:110px 0;border-top:1px solid var(--line)}.section-head{display:grid;grid-template-columns:.45fr .55fr;gap:40px;align-items:end;margin-bottom:54px}.section-number{color:rgba(255,255,255,.35);font-size:14px;letter-spacing:.25em;margin-bottom:16px}
+h2{margin:0;font-size:clamp(44px,6vw,84px);line-height:.9;text-transform:uppercase;letter-spacing:-.045em}.section-copy{color:var(--muted);font-size:18px;line-height:1.75}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service-card{border:1px solid var(--line);min-height:360px;padding:34px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.02));position:relative;overflow:hidden}
+.service-card:after{content:attr(data-num);position:absolute;right:18px;bottom:-8px;font-size:110px;font-weight:900;color:rgba(255,255,255,.035);letter-spacing:-.08em}.service-card h3{font-size:34px;line-height:.95;text-transform:uppercase;margin:0 0 22px}.service-card p{color:var(--muted);line-height:1.72;font-size:16px}.service-card ul{padding:0;margin:26px 0 0;list-style:none;color:rgba(255,255,255,.76);line-height:2}.service-card li:before{content:"+ ";color:#fff}
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.step{background:#050505;padding:26px;min-height:220px}.step span{color:rgba(255,255,255,.38);font-size:13px;letter-spacing:.2em}.step h3{text-transform:uppercase;font-size:22px;margin:26px 0 14px}.step p{color:var(--muted);line-height:1.65}
+.manifest{min-height:76vh;display:grid;place-items:center;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:radial-gradient(circle,rgba(255,255,255,.12),transparent 30%),#030303}.manifest h2{font-size:clamp(58px,9vw,150px);max-width:1040px;margin:0 auto 26px}.manifest p{color:var(--muted);letter-spacing:.28em;text-transform:uppercase;font-size:14px}
+.contact{padding:100px 0}.contact-box{border:1px solid var(--line);padding:46px;display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;background:rgba(255,255,255,.045)}.phone{font-size:clamp(22px,2.6vw,38px);font-weight:400;letter-spacing:.04em;color:#fff;margin:22px 0}
+footer{border-top:1px solid var(--line);padding:32px 0;color:rgba(255,255,255,.48);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+@keyframes heroSlides{0%{opacity:0;transform:scale(1.08)}6%{opacity:1;transform:scale(1)}22%{opacity:1;transform:scale(1)}25%{opacity:0;transform:scale(1.05)}100%{opacity:0}}
+@keyframes smokeMove{0%{transform:translate3d(-3%,-2%,0) scale(1)}50%{transform:translate3d(4%,2%,0) scale(1.08)}100%{transform:translate3d(-1%,5%,0) scale(1.03)}}
+@keyframes particlesDrift{0%{background-position:0 0,80px 120px}100%{background-position:360px -420px,-260px 480px}}
+@keyframes pulse{0%,100%{opacity:.56;transform:scale(.98)}50%{opacity:.9;transform:scale(1.03)}}
+@media(max-width:980px){nav{display:none}.hero,.section-head,.contact-box{grid-template-columns:1fr}.services,.process{grid-template-columns:1fr}.hero-visual{min-height:420px}.showcase-slider{height:420px}.floating-tags{position:static;margin-top:20px}}
+@media(max-width:620px){.container{width:min(100% - 28px,1240px)}.nav{height:68px}.hero{padding-top:120px}.showcase-slider{height:340px}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<header><div class="container nav"><div class="brand"><div class="mark">3DZ</div><span>Weslley 3Dezão</span></div><nav><a href="#home">Home</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#manifesto">Manifesto</a><a href="#contato">Contato</a></nav></div></header>
+<main id="home">
+<section class="container hero">
+<div><div class="kicker">Design Gráfico / Render 3D / Motion Graphics</div><h1>Weslley <span class="script-like">3Dezão</span></h1><div class="headline-line"></div><p class="lead">Crio apresentações visuais para marcas, produtos e ideias que precisam ser vistas com força, clareza e valor percebido. Design, 3D e motion trabalhando juntos para transformar rascunhos em presença visual.</p><div class="actions"><a class="button" href="#servicos">Ver Serviços</a><a class="button ghost" href="#contato">Contato</a></div></div>
+<div class="hero-visual" aria-label="Slides de projetos"><div class="showcase-slider"><div class="slide-card card-01"><img src="medias/site-design.png" alt="Design gráfico e branding"></div><div class="slide-card card-02"><img src="medias/site-motion.png" alt="Motion graphics e mídia digital"></div><div class="slide-card card-03"><img src="medias/site-processo.png" alt="Processo criativo"></div><div class="slide-card card-04"><img src="medias/site-render.png" alt="Render de produto"></div></div><div class="floating-tags"><div class="tag">Design</div><div class="tag">3D</div><div class="tag">Motion</div><div class="tag">Estratégia</div></div></div>
+</section>
+<section class="section" id="servicos"><div class="container"><div class="section-head"><div><div class="section-number">01 / SERVIÇOS</div><h2>Visual que comunica. Impacto que permanece.</h2></div><p class="section-copy">A estética existe para servir à mensagem. Cada entrega une técnica, criatividade e responsabilidade para comunicar o propósito do cliente em qualquer meio.</p></div><div class="services"><article class="service-card" data-num="01"><h3>Design Gráfico</h3><p>Peças visuais com hierarquia, composição e acabamento profissional para marcas que precisam transmitir valor.</p><ul><li>Identidade visual</li><li>Social media</li><li>Materiais impressos</li><li>Apresentações comerciais</li></ul></article><article class="service-card" data-num="02"><h3>Render 3D</h3><p>Apresentações de produto com profundidade, luz, textura e narrativa visual para portfólio, e-commerce e campanhas.</p><ul><li>Packshots premium</li><li>Produto contextualizado</li><li>Ambientes 3D</li><li>Visualização publicitária</li></ul></article><article class="service-card" data-num="03"><h3>Motion Graphics</h3><p>Movimento com intenção. Animações e vídeos que ampliam a mensagem e tornam a comunicação mais memorável.</p><ul><li>Vídeos de produto</li><li>Apresentações animadas</li><li>Motion para redes sociais</li><li>Campanhas audiovisuais</li></ul></article></div></div></section>
+<section class="section" id="processo"><div class="container"><div class="section-head"><div><div class="section-number">02 / PROCESSO</div><h2>Do rascunho ao 3D.</h2></div><p class="section-copy">Uma ideia não nasce pronta. Ela precisa ser ouvida, interpretada, construída e elevada com responsabilidade técnico-criativa.</p></div><div class="process"><div class="step"><span>01</span><h3>Escuta</h3><p>Entender o objetivo, o público, a mensagem e o meio.</p></div><div class="step"><span>02</span><h3>Estratégia</h3><p>Transformar informação em direção visual clara.</p></div><div class="step"><span>03</span><h3>Construção</h3><p>Aplicar composição, proporção, técnica e acabamento.</p></div><div class="step"><span>04</span><h3>Impacto</h3><p>Heroizar a ideia sem perder propósito e legibilidade.</p></div><div class="step"><span>05</span><h3>Entrega</h3><p>Finalizar com consistência, qualidade e saída correta.</p></div></div></div></section>
+<section class="manifest" id="manifesto"><div class="container"><h2>Caos controlado. Com ordem.</h2><p>Técnica + emoção + propósito = impacto</p></div></section>
+<section class="contact" id="contato"><div class="container contact-box"><div><div class="section-number">03 / CONTATO</div><h2>Vamos construir algo memorável?</h2></div><div><p class="section-copy">Para projetos de design gráfico, render 3D e motion graphics, entre em contato e apresente sua ideia. Ela será tratada com técnica, intenção e cuidado.</p><div class="phone">11.9.9972.0479</div><p class="section-copy">CNPJ: 14.319.613/0001-09</p><p class="section-copy">Weslley 3Dezão — São Paulo / SP</p></div></div></section>
+</main>
+<footer><div class="container">Weslley 3Dezão • Design Gráfico • Render 3D • Motion Graphics</div></footer>
+</body></html>
